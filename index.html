@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I AM LANNA | Global Recruitment</title>
+
+    <!-- Google tag (gtag.js) — GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8K0E9CTT3W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8K0E9CTT3W');
+    </script>
+
+    <!-- Google Fonts: Playfair Display (Luxury/Editorial) & Prompt (Modern Thai) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',     // Deep editorial black
+                            white: '#FFFFFF',
+                            stone: '#F7F7F5',     // Elegant warm off-white
+                            gold: '#B8904D',      // Refined Champagne Gold
+                            gray: '#555555',      // Soft reading text
+                            light: '#E5E5E5'      // Subtle borders
+                        }
+                    },
+                    letterSpacing: {
+                        widest: '.25em',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F7F7F5;
+            color: #0A0A0A;
+            scroll-behavior: smooth;
+        }
+        
+        /* Editorial Hero Overlay */
+        .hero-bg {
+            background-image: url('images/hero.webp');
+            background-size: cover;
+            background-position: center 30%;
+            background-attachment: fixed;
+        }
+
+        /* iOS Safari / Android / in-app browsers don't support background-attachment: fixed,
+           which leaves the hero image blank on mobile. Fall back to scroll on small screens. */
+        @media (max-width: 1024px) {
+            .hero-bg { background-attachment: scroll; }
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.3), rgba(10, 10, 10, 0.8));
+        }
+
+        /* Minimalist animations */
+        .fade-up {
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Clean timeline */
+        .editorial-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 0;
+            width: 1px;
+            background-color: #E5E5E5;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: calc(-2rem - 3px); /* sit on the vertical line in the gutter (pl-8 = 2rem), not on the heading text */
+            top: 10px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #B8904D;
+        }
+
+        /* Text selection color */
+        ::selection {
+            background-color: #B8904D;
+            color: white;
+        }
+
+        /* Map: print-only address fallback is hidden on screen */
+        .map-print-fallback { display: none; }
+
+        /* =========================================================
+           PRINT / PDF (A4) — designed for clean "Save as PDF" export
+           ========================================================= */
+        @media print {
+
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+
+            /* Color fidelity + kill animations so nothing renders mid-frame */
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                animation: none !important;
+                -webkit-animation: none !important;
+                transition: none !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
+
+            html, body {
+                background-color: #F7F7F5 !important;
+                color: #0A0A0A !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                font-size: 11pt;
+                line-height: 1.5;
+                scroll-behavior: auto !important;
+            }
+
+            [class*="fixed"], [class*="sticky"], .fixed, .sticky {
+                position: static !important;
+                top: auto !important;
+                bottom: auto !important;
+            }
+
+            /* CRITICAL: force the fade-up animation end-state so nothing is invisible */
+            .fade-up, .fade-up.delay-1, .fade-up.delay-2, .fade-up.delay-3,
+            .delay-1, .delay-2, .delay-3 {
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                -webkit-transform: none !important;
+                animation: none !important;
+                animation-delay: 0s !important;
+                animation-fill-mode: none !important;
+                filter: none !important;
+            }
+            [class*="opacity-0"] { opacity: 1 !important; }
+
+            /* HERO — fixed attachment + vh break print; use a fixed height & local image */
+            header.hero-bg {
+                position: relative !important;
+                height: 165mm !important;
+                min-height: 165mm !important;
+                max-height: 165mm !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                text-align: center !important;
+                overflow: hidden !important;
+                background-image: url('images/hero.webp') !important;
+                background-size: cover !important;
+                background-position: center 30% !important;
+                background-attachment: scroll !important;
+                background-repeat: no-repeat !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            header.hero-bg .hero-overlay {
+                position: absolute !important;
+                inset: 0 !important;
+                background: linear-gradient(to bottom, rgba(10,10,10,0.35), rgba(10,10,10,0.85)) !important;
+            }
+            header.hero-bg > .relative, header.hero-bg .z-10 {
+                position: relative !important;
+                z-index: 10 !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            header.hero-bg h1 { font-size: 44pt !important; line-height: 1.05 !important; color: #FFFFFF !important; margin-bottom: 10pt !important; }
+            header.hero-bg h2 { font-size: 15pt !important; color: #FFFFFF !important; }
+            header.hero-bg p  { color: #FFFFFF !important; }
+            header.hero-bg .text-white\/80, header.hero-bg .text-white\/60 { color: rgba(255,255,255,0.85) !important; }
+
+            /* Section spacing — trim screen paddings to keep a sensible page count */
+            section, footer { padding-top: 16pt !important; padding-bottom: 16pt !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+            .max-w-6xl, .max-w-4xl, .max-w-3xl, .max-w-2xl { max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+            /* Headings stay with their content */
+            h1,h2,h3,h4,h5,h6 { break-after: avoid !important; page-break-after: avoid !important; break-inside: avoid !important; page-break-inside: avoid !important; color: #0A0A0A !important; }
+            p { orphans: 3; widows: 3; }
+            .text-brand-gold { color: #B8904D !important; }
+            .text-brand-gray { color: #555555 !important; }
+            .text-brand-black { color: #0A0A0A !important; }
+            .bg-brand-gold { background-color: #B8904D !important; }
+            .border-brand-light, [class*="border-brand-light"] { border-color: #E5E5E5 !important; }
+
+            /* 01 Overview cards — 2-up, atomic */
+            section .grid.lg\:grid-cols-4, section .grid.md\:grid-cols-2 { grid-template-columns: 1fr 1fr !important; gap: 14pt 22pt !important; }
+            .border-t.border-brand-light { border-top: 1px solid #E5E5E5 !important; padding-top: 10pt !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+
+            /* 02 + 03 — collapse 12-col editorial layouts to a single logical column */
+            section.bg-white { background-color: #FFFFFF !important; }
+            .grid.lg\:grid-cols-12 { grid-template-columns: 1fr !important; gap: 14pt !important; }
+            .lg\:col-span-4, .lg\:col-span-8 { grid-column: auto !important; }
+            .lg\:order-first, .lg\:order-last { order: 0 !important; }
+            .lg\:text-right { text-align: left !important; }
+            .lg\:ml-auto { margin-left: 0 !important; }
+            .flex.gap-6.items-start { break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 12pt !important; }
+            .space-y-8 > * + *, .space-y-4 > * + * { margin-top: 8pt !important; }
+            .flex.gap-6 .text-brand-light { color: #D8D8D8 !important; }
+            .bg-brand-stone { background-color: #F2F1EE !important; border: 1px solid #E5E5E5 !important; padding: 12pt !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+
+            /* 03 Scope timeline */
+            .editorial-timeline { position: relative !important; padding-left: 18pt !important; }
+            .editorial-timeline::before { content: '' !important; position: absolute !important; left: 0 !important; top: 6pt !important; bottom: 0 !important; width: 1px !important; background-color: #E5E5E5 !important; }
+            .timeline-dot { position: absolute !important; left: calc(-18pt - 3px) !important; top: 6pt !important; width: 7px !important; height: 7px !important; border-radius: 50% !important; background-color: #B8904D !important; }
+            .editorial-timeline > .relative { break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 18pt !important; }
+            .editorial-timeline ul, .editorial-timeline li { break-inside: avoid !important; page-break-inside: avoid !important; }
+
+            /* 04 Studio gallery — figures & captions stay whole, tidy 2-up */
+            figure { break-inside: avoid !important; page-break-inside: avoid !important; margin: 0 0 12pt 0 !important; display: block !important; }
+            figure img { break-inside: avoid !important; page-break-inside: avoid !important; page-break-after: avoid !important; width: 100% !important; height: auto !important; object-fit: cover !important; display: block !important; }
+            figcaption { break-before: avoid !important; page-break-before: avoid !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-top: 6pt !important; }
+            section .grid.md\:grid-cols-2, section .grid.md\:grid-cols-3, section .grid.lg\:grid-cols-3 { grid-template-columns: 1fr 1fr !important; gap: 12pt !important; }
+            section .grid > figure, section .grid > .relative, section .grid > div { break-inside: avoid !important; page-break-inside: avoid !important; }
+            /* Studio gallery prints as a balanced masonry — full-ratio images, no crop */
+            #studio-grid { display: block !important; columns: 2 !important; column-gap: 12pt !important; }
+            #studio-grid figure { break-inside: avoid !important; page-break-inside: avoid !important; margin: 0 0 10pt 0 !important; }
+            #studio-grid figure img { height: auto !important; object-fit: contain !important; }
+            #studio-grid figcaption { margin-top: 4pt !important; }
+            #studio-grid figcaption p { font-size: 8pt !important; line-height: 1.35 !important; }
+
+            /* 05 Location — iframes don't render in PDF: hide map, show address fallback */
+            iframe, .map-embed { display: none !important; }
+            .map-frame { border: 1px solid #E5E5E5 !important; background: #FFFFFF !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            .map-print-fallback { display: block !important; padding: 14pt 16pt !important; color: #555555 !important; font-size: 10pt !important; }
+            .map-print-fallback .map-fallback-eyebrow { font-family: 'Playfair Display', serif; color: #B8904D !important; font-size: 9pt !important; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 4pt !important; }
+            .map-print-fallback .map-fallback-link { margin-top: 4pt !important; font-size: 9pt !important; }
+            /* Keep the gallery's 4:3 frames from collapsing in print */
+            .aspect-\[4\/3\] { aspect-ratio: 4 / 3 !important; overflow: hidden !important; }
+
+            /* Global images */
+            img, svg { max-width: 100% !important; height: auto; break-inside: avoid !important; page-break-inside: avoid !important; }
+
+            /* CTA (dark) — fresh page for a clean closing spread */
+            section.bg-brand-black { background-color: #0A0A0A !important; color: #FFFFFF !important; padding: 22pt 16pt !important; text-align: center !important; break-before: page !important; page-break-before: always !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            section.bg-brand-black h2, section.bg-brand-black p, section.bg-brand-black span, section.bg-brand-black li { color: #FFFFFF !important; }
+            section.bg-brand-black .text-brand-light { color: #E5E5E5 !important; }
+            section.bg-brand-black .text-brand-gold { color: #B8904D !important; }
+            .bg-\[\#151515\] { background-color: #151515 !important; border: 1px solid #2A2A2A !important; padding: 16pt !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            .border-\[\#222\] { border-color: #2A2A2A !important; }
+            .bg-\[\#151515\] li { break-inside: avoid !important; page-break-inside: avoid !important; }
+
+            /* Buttons in the dark CTA: solid white pills on black */
+            section.bg-brand-black a.inline-flex {
+                background-color: #FFFFFF !important; color: #0A0A0A !important; border: 1px solid #FFFFFF !important;
+                padding: 9pt 22pt !important; text-decoration: none !important; display: inline-flex !important;
+            }
+            /* Follow band buttons (IG/Facebook) on white: visible gold-outlined pills */
+            section.bg-white a.inline-flex {
+                background-color: #FFFFFF !important; color: #0A0A0A !important; border: 1px solid #B8904D !important;
+                padding: 8pt 16pt !important; text-decoration: none !important; display: inline-flex !important;
+            }
+
+            /* Links print in normal style, no appended URL text */
+            a, a:link, a:visited { color: inherit !important; text-decoration: none !important; }
+            a[href]::after { content: "" !important; }
+
+            /* Footer */
+            footer.bg-white { background-color: #FFFFFF !important; border-top: 1px solid #E5E5E5 !important; padding: 14pt 0 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+            footer .text-brand-black { color: #0A0A0A !important; }
+            footer .text-brand-gray, footer a { color: #555555 !important; }
+
+            i[class*="fa-"] { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+
+            /* Whitespace trims */
+            .py-16, .py-20, .py-24, .md\:py-24, .md\:py-32 { padding-top: 16pt !important; padding-bottom: 16pt !important; }
+            .mb-16 { margin-bottom: 12pt !important; }
+            .mb-12 { margin-bottom: 10pt !important; }
+            .mb-10 { margin-bottom: 9pt !important; }
+            .mt-16, .md\:mt-20, .mt-8 { margin-top: 12pt !important; }
+            .pt-10 { padding-top: 10pt !important; }
+            .gap-12, .lg\:gap-20 { gap: 14pt !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="relative h-[80vh] md:h-[90vh] flex items-center justify-center text-center hero-bg">
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <div class="relative z-10 px-6 max-w-4xl fade-up">
+            <p class="text-brand-gold font-serif italic text-lg md:text-xl mb-4 tracking-widest uppercase">
+                Join The Experience
+            </p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl text-white font-serif tracking-tight mb-6">
+                I AM LANNA
+            </h1>
+            <p class="text-white/80 font-sans font-light text-lg md:text-xl tracking-wide mb-10 max-w-2xl mx-auto">
+                เสื้อผ้าผู้หญิงสไตล์ล้านนาประยุกต์ระดับพรีเมียม
+            </p>
+            
+            <div class="w-[1px] h-16 bg-brand-gold mx-auto mb-10 opacity-70"></div>
+            
+            <p class="text-white/70 font-sans font-light text-xs md:text-sm tracking-[0.3em] uppercase mb-5">Two Open Positions · เปิดรับ 2 ตำแหน่ง</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                <h2 class="text-xl md:text-2xl text-white font-sans font-medium uppercase tracking-widest">Live Streamer / Host</h2>
+                <span class="hidden sm:block w-[1px] h-7 bg-white/30"></span>
+                <h2 class="text-xl md:text-2xl text-white font-sans font-medium uppercase tracking-widest">Studio Manager</h2>
+            </div>
+            <p class="text-white/60 mt-5 font-serif italic">Recruitment 2026</p>
+        </div>
+    </header>
+
+    <!-- Open Positions -->
+    <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 fade-up delay-1">
+        <div class="text-center mb-12 md:mb-16">
+            <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-2">01 / Open Positions</h3>
+            <h2 class="text-2xl md:text-3xl font-serif text-brand-black">ตำแหน่งที่เปิดรับ</h2>
+            <p class="text-brand-gray font-light mt-4 max-w-2xl mx-auto">แบรนด์ I AM LANNA กำลังขยายทีม Premium LIVE Studio เปิดรับสมัคร 2 ตำแหน่ง — เลือกสมัครตามความถนัดและความสนใจของคุณ</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Position 01 card -->
+            <a href="#position-01" class="group block border border-brand-light hover:border-brand-gold transition duration-300 p-8 md:p-10 bg-white">
+                <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-3">Position 01</p>
+                <h3 class="text-2xl font-medium text-brand-black mb-3">Live Streamer / Live Host</h3>
+                <p class="text-brand-gray font-light text-sm mb-6 leading-relaxed">ผู้ดำเนินรายการไลฟ์สด นำเสนอและรีวิวเสื้อผ้าหน้ากล้องอย่างมืออาชีพ เหมาะกับคนรุ่นใหม่ที่มั่นใจและรักงานแฟชั่น</p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="text-xs tracking-wider uppercase border border-brand-light px-3 py-1 text-brand-gray">Part / Full-time</span>
+                    <span class="text-xs tracking-wider uppercase border border-brand-light px-3 py-1 text-brand-gray">500–800 / รอบ</span>
+                    <span class="text-xs tracking-wider uppercase border border-brand-light px-3 py-1 text-brand-gray">นักศึกษา</span>
+                </div>
+                <span class="inline-flex items-center gap-2 text-sm tracking-wider uppercase text-brand-black group-hover:text-brand-gold transition">ดูรายละเอียด <i class="fa-solid fa-arrow-down text-xs"></i></span>
+            </a>
+
+            <!-- Position 02 card -->
+            <a href="#position-02" class="group block border border-brand-light hover:border-brand-gold transition duration-300 p-8 md:p-10 bg-white">
+                <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-3">Position 02</p>
+                <h3 class="text-2xl font-medium text-brand-black mb-3">Studio General Manager</h3>
+                <p class="text-brand-gray font-light text-sm mb-6 leading-relaxed">ผู้จัดการทั่วไปประจำสตูดิโอ ดูแลความเรียบร้อย ระบบเทคนิค และจัดคิวประสานงาน เพื่อให้ทุกรอบไลฟ์ดำเนินไปอย่างราบรื่น</p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="text-xs tracking-wider uppercase border border-brand-light px-3 py-1 text-brand-gray">Full-time</span>
+                    <span class="text-xs tracking-wider uppercase border border-brand-light px-3 py-1 text-brand-gray">ปริญญาตรี</span>
+                    <span class="text-xs tracking-wider uppercase border border-brand-light px-3 py-1 text-brand-gray">บริหารสตูดิโอ</span>
+                </div>
+                <span class="inline-flex items-center gap-2 text-sm tracking-wider uppercase text-brand-black group-hover:text-brand-gold transition">ดูรายละเอียด <i class="fa-solid fa-arrow-down text-xs"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================== POSITION 01 ===================== -->
+    <div id="position-01" class="max-w-6xl mx-auto px-6 pt-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-t border-brand-black/10 pt-10">
+            <div>
+                <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-3">Position 01 — Now Hiring</p>
+                <h2 class="text-3xl md:text-5xl font-serif text-brand-black leading-tight">Live Streamer <span class="italic text-brand-gold">/ Host</span></h2>
+            </div>
+            <p class="text-brand-gray font-light md:text-right md:max-w-sm">ผู้ดำเนินรายการไลฟ์สด นำเสนอเสื้อผ้าสไตล์ล้านนาประยุกต์หน้ากล้องอย่างมืออาชีพ</p>
+        </div>
+    </div>
+
+    <!-- Position 01 · Overview -->
+    <section class="max-w-6xl mx-auto px-6 pt-12 pb-16 md:pt-16 md:pb-24 fade-up delay-1">
+        <div class="text-center mb-16">
+            <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-2">02 / Overview</h3>
+            <h2 class="text-2xl font-medium text-brand-black">ข้อมูลโดยสังเขป</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            <!-- Item 1 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Compensation</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">เริ่มต้นที่ 500 - 800 THB / รอบ</h4>
+                <p class="text-brand-gray text-sm font-light">รอบละ 2 ชั่วโมง</p>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Schedule</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">วันละ 1-4 รอบ</h4>
+                <p class="text-brand-gray text-sm font-light">เลือกเวลาได้ตามตารางเรียน</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Location</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">Premium Studio</h4>
+                <p class="text-brand-gray text-sm font-light">ถนนเทพรักษ์-วัชรพล (สุขาภิบาล 5) กทม.</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Target</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">นักศึกษา</h4>
+                <p class="text-brand-gray text-sm font-light">Part-time / Full-time (ยินดีรับทุกชั้นปี)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Description Section -->
+    <section class="bg-white py-20 md:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 fade-up delay-2">
+                
+                <!-- Left Title Column -->
+                <div class="lg:col-span-4">
+                    <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-4">03 / Requirements</h3>
+                    <h2 class="text-3xl md:text-4xl font-serif text-brand-black leading-tight">
+                        Job <br />Description
+                    </h2>
+                    <div class="w-12 h-[1px] bg-brand-gold mt-6"></div>
+                </div>
+
+                <!-- Right Content Column -->
+                <div class="lg:col-span-8">
+                    <p class="text-lg md:text-xl text-brand-gray font-light leading-relaxed mb-12">
+                        แบรนด์ <strong class="text-brand-black font-medium">I AM LANNA</strong> กำลังเปิดรับสมัครคนรุ่นใหม่ที่มีความมั่นใจและรักในงานแฟชั่น มาร่วมเป็นตัวแทนในการนำเสนอ สินค้าเสื้อผ้าผู้หญิงสไตล์ล้านนาประยุกต์ ซึ่งผสมผสานเอกลักษณ์ท้องถิ่นเข้ากับความทันสมัย เพื่อตอบโจทย์กลุ่มลูกค้า ผู้หญิงยุคใหม่และวัยทำงาน
+                    </p>
+
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">01</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">สถานะ (Status)</h4>
+                                <p class="text-brand-gray font-light">กำลังศึกษาระดับปริญญาตรี (ยินดีรับนักศึกษาทุกชั้นปีและทุกสาขาวิชา)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">02</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">บุคลิกภาพ (Personality)</h4>
+                                <p class="text-brand-gray font-light">มีความมั่นใจในตัวเอง ร่าเริง แจ่มใส มีมนุษยสัมพันธ์ดี และมีรอยยิ้มที่น่าประทับใจ</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">03</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">ทักษะการสื่อสาร (Communication)</h4>
+                                <p class="text-brand-gray font-light">พูดจาฉะฉาน ชัดถ้อยชัดคำ มีไหวพริบปฏิภาณในการแก้ไขปัญหาเฉพาะหน้า ช่างพูดช่างคุย และสามารถตรึงความสนใจของผู้ชมได้ดี</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">04</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">ความชื่นชอบ (Passion)</h4>
+                                <p class="text-brand-gray font-light">มีความสนใจหรือชื่นชอบในงานด้านแฟชั่นและการแต่งตัว พร้อมที่จะเรียนรู้และถ่ายทอดเอกลักษณ์ของเสื้อผ้าสไตล์ล้านนาประยุกต์</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start bg-brand-stone p-6 mt-4">
+                            <span class="text-brand-gold mt-1"><i class="fa-solid fa-star text-sm"></i></span>
+                            <div>
+                                <h4 class="font-medium text-brand-black mb-2">ประสบการณ์ (Experience)</h4>
+                                <p class="text-brand-gray font-light text-sm">หากมีประสบการณ์ด้านการ Live สดขายสินค้า, รีวิวแฟชั่น, หรือเคยผ่านงานพิธีกร/MC/เชียร์ลีดเดอร์ ของมหาวิทยาลัย จะได้รับการพิจารณาเป็นพิเศษ <br><br>
+                                <span class="italic text-brand-gold">* หากไม่มีประสบการณ์ แต่มีความกล้าแสดงออก ทางแบรนด์ยินดีต้อนรับและมีทีมงานคอยแนะนำ</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Scope of Work Section -->
+    <section class="max-w-6xl mx-auto px-6 py-20 md:py-32 fade-up delay-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+            
+            <!-- Left Title Column -->
+            <div class="lg:col-span-4 lg:order-last">
+                <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-4 text-left lg:text-right">04 / Scope</h3>
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-black leading-tight text-left lg:text-right">
+                    Scope of <br />Work
+                </h2>
+                <div class="w-12 h-[1px] bg-brand-gold mt-6 ml-0 lg:ml-auto"></div>
+            </div>
+
+            <!-- Right Content Column (Timeline) -->
+            <div class="lg:col-span-8 relative editorial-timeline pl-8 lg:order-first">
+                
+                <!-- Pre-Live -->
+                <div class="mb-16 relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Pre-Live</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">ช่วงก่อนเริ่มดำเนินรายการ</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">เข้าสตูดิโอก่อนเวลาที่กำหนดเพื่อเตรียมความพร้อม ทำการแต่งหน้าและจัดทรงผมให้เข้ากับลุคและคอนเซปต์</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ศึกษาและทำความเข้าใจรายละเอียดของสินค้า เช่น จุดเด่นของชุด เนื้อผ้า ขนาด ราคา และโปรโมชั่น</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ร่วมซักซ้อมคิวและทำความเข้าใจแผนการขาย (KPI) สั้นๆ ร่วมกับทีมงานหลังบ้าน</li>
+                    </ul>
+                </div>
+
+                <!-- During Live -->
+                <div class="mb-16 relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">During Live</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">ช่วงระหว่างดำเนินรายการ (2 ชม./รอบ)</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">เป็นผู้ดำเนินรายการหลักในการ Live สด นำเสนอและรีวิวเสื้อผ้าอย่างเป็นมืออาชีพ</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ทดลองสวมใส่ชุดจริง (Fitting) แสดงการ Mix & Match และโชว์รายละเอียดการตัดเย็บ</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">พูดคุย ตอบคำถาม และอ่านคอมเมนต์อย่าง Real-time เพื่อสร้างบรรยากาศเป็นกันเอง</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">กระตุ้นยอดขาย แจ้งเงื่อนไขโปรโมชั่นพิเศษ และ Call to Action ตามเป้าหมาย</li>
+                    </ul>
+                </div>
+
+                <!-- Post-Live -->
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Post-Live</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">ช่วงหลังจบรายการ</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ร่วมประชุมสรุปผล (Brief Feedback) เพื่อวิเคราะห์กระแสตอบรับและพัฒนาในรอบถัดไป</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ดูแลรักษาความเรียบร้อยของชุดที่สวมใส่และจัดเก็บอุปกรณ์ส่วนตัว</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== POSITION 02 ===================== -->
+    <div id="position-02" class="max-w-6xl mx-auto px-6 pt-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-t border-brand-black/10 pt-10">
+            <div>
+                <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-3">Position 02 — Now Hiring</p>
+                <h2 class="text-3xl md:text-5xl font-serif text-brand-black leading-tight">Studio <span class="italic text-brand-gold">Manager</span></h2>
+            </div>
+            <p class="text-brand-gray font-light md:text-right md:max-w-sm">ผู้จัดการทั่วไปประจำสตูดิโอ — บริหารความเรียบร้อย ดูแลระบบเทคนิค และประสานงานเบื้องหลังการไลฟ์</p>
+        </div>
+    </div>
+
+    <!-- Position 02 · Overview -->
+    <section class="max-w-6xl mx-auto px-6 pt-12 pb-16 md:pt-16 md:pb-24 fade-up">
+        <div class="text-center mb-16">
+            <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-2">05 / Overview</h3>
+            <h2 class="text-2xl font-medium text-brand-black">ข้อมูลโดยสังเขป</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            <!-- Item 1 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Type</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">พนักงานประจำ (Full-time)</h4>
+                <p class="text-brand-gray text-sm font-light">ผู้จัดการทั่วไปประจำสตูดิโอ</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Compensation</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">ตามตกลง</h4>
+                <p class="text-brand-gray text-sm font-light">พิจารณาตามประสบการณ์และความสามารถ</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Schedule</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">ตามตาราง LIVE</h4>
+                <p class="text-brand-gray text-sm font-light">ดูแล 1-3 รอบต่อวัน · เตรียมงานก่อนไลฟ์</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="border-t border-brand-light pt-6">
+                <p class="font-serif text-brand-gold mb-2 text-sm uppercase tracking-widest">Location</p>
+                <h4 class="text-xl font-medium text-brand-black mb-1">Premium Studio</h4>
+                <p class="text-brand-gray text-sm font-light">ถนนเทพรักษ์-วัชรพล (สุขาภิบาล 5) กทม.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Position 02 · Job Description -->
+    <section class="bg-white py-20 md:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 fade-up">
+
+                <!-- Left Title Column -->
+                <div class="lg:col-span-4">
+                    <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-4">06 / Requirements</h3>
+                    <h2 class="text-3xl md:text-4xl font-serif text-brand-black leading-tight">
+                        Job <br />Description
+                    </h2>
+                    <div class="w-12 h-[1px] bg-brand-gold mt-6"></div>
+                </div>
+
+                <!-- Right Content Column -->
+                <div class="lg:col-span-8">
+                    <p class="text-lg md:text-xl text-brand-gray font-light leading-relaxed mb-12">
+                        เรากำลังมองหา <strong class="text-brand-black font-medium">ผู้จัดการทั่วไปประจำสตูดิโอ</strong> ที่มีความรับผิดชอบสูงและรักความเป็นระเบียบ มาบริหารจัดการความเรียบร้อยของ Premium LIVE Studio ดูแลระบบเทคนิค และประสานงานทีม เพื่อให้ทุกรอบการไลฟ์ดำเนินไปอย่างราบรื่นและมืออาชีพ
+                    </p>
+
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">01</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">วุฒิการศึกษา (Education)</h4>
+                                <p class="text-brand-gray font-light">ปริญญาตรี ไม่จำกัดสาขาวิชา (หากมีประสบการณ์ตรงด้านการคุมสตูดิโอหรือประสานงานกองถ่ายจะพิจารณาเป็นพิเศษ)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">02</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">ทักษะด้านเทคโนโลยี (Technical)</h4>
+                                <p class="text-brand-gray font-light">มีความเข้าใจหรือสามารถเรียนรู้การใช้งานอุปกรณ์ไลฟ์สด การตั้งค่าไฟ กล้อง และระบบแพลตฟอร์มโซเชียลมีเดียได้ดี</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">03</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">การบริหารและความเป็นผู้นำ (Management)</h4>
+                                <p class="text-brand-gray font-light">มีความรับผิดชอบสูง ตรงต่อเวลา รักความเป็นระเบียบเรียบร้อย และมีทักษะในการบริหารจัดการตารางเวลา (Time Management)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start">
+                            <span class="font-serif text-brand-light text-2xl mt-1">04</span>
+                            <div>
+                                <h4 class="font-medium text-brand-black text-lg mb-2">ทักษะการสื่อสาร (Communication)</h4>
+                                <p class="text-brand-gray font-light">มีมนุษยสัมพันธ์ดี ยืดหยุ่น มีวาทศิลป์ในการประสานงานกับบุคคลหลากหลายฝ่าย และมีไหวพริบในการแก้ไขปัญหาเฉพาะหน้าได้ดีเยี่ยม</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start bg-brand-stone p-6 mt-4">
+                            <span class="text-brand-gold mt-1"><i class="fa-solid fa-star text-sm"></i></span>
+                            <div>
+                                <h4 class="font-medium text-brand-black mb-2">ใจรักบริการ (Service Mind)</h4>
+                                <p class="text-brand-gray font-light text-sm">มีใจรักงานบริการ พร้อมช่วยเหลือและสนับสนุนทีมงานหลังบ้าน ทั้งนางแบบ/Live Host และทีมสนับสนุน เพื่อให้การทำงานราบรื่นในทุกขั้นตอน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Position 02 · Scope of Work -->
+    <section class="max-w-6xl mx-auto px-6 py-20 md:py-32 fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+
+            <!-- Left Title Column -->
+            <div class="lg:col-span-4 lg:order-last">
+                <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-4 text-left lg:text-right">07 / Scope</h3>
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-black leading-tight text-left lg:text-right">
+                    Scope of <br />Work
+                </h2>
+                <div class="w-12 h-[1px] bg-brand-gold mt-6 ml-0 lg:ml-auto"></div>
+            </div>
+
+            <!-- Right Content Column (Timeline) -->
+            <div class="lg:col-span-8 relative editorial-timeline pl-8 lg:order-first">
+
+                <!-- Studio Care -->
+                <div class="mb-16 relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Studio Care</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">การดูแลความเรียบร้อยและบริหารจัดการสตูดิโอ</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ดูแลรักษาความสะอาดและความเป็นระเบียบเรียบร้อยของสตูดิโอ รวมถึงพื้นที่ต้อนรับและห้องแต่งตัว ให้สวยงาม พรีเมียม พร้อมใช้งานตลอดเวลา</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ตรวจเช็คและบริหารคลังสินค้าเสื้อผ้า (Inventory) สำหรับไลฟ์สด จัดเก็บแยกหมวดหมู่/ไซส์ และดูแลให้ใหม่ สะอาด (เช่น รีดผ้าเตรียมไว้ก่อนไลฟ์)</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ดูแลรักษาและจัดเก็บอุปกรณ์ภายในสตูดิโอทั้งหมด ไม่ให้เกิดความเสียหายหรือสูญหาย</li>
+                    </ul>
+                </div>
+
+                <!-- Technical -->
+                <div class="mb-16 relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Technical</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">การเตรียมระบบและเทคนิคก่อนไลฟ์</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">เซ็ตอัปและทดสอบระบบอุปกรณ์เทคนิคทั้งหมดก่อนเริ่มตารางไลฟ์ (กล้อง ไฟสตูดิโอ ไมโครโฟน สัญญาณอินเทอร์เน็ต และโปรแกรมไลฟ์สด)</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">จัดเตรียมฉากหลัง (Background) พร็อพประกอบฉาก และป้ายโปรโมชั่น/รหัสสินค้า ให้ตรงคอนเซปต์เสื้อผ้าที่จะขายในแต่ละรอบ</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">สแตนด์บายดูแลความเรียบร้อยและต้อนรับเมื่อนางแบบ/Live Host มาถึงสตูดิโอ พร้อมบรีฟรายละเอียดระบบและคิวงานร่วมกัน</li>
+                    </ul>
+                </div>
+
+                <!-- Coordination -->
+                <div class="mb-16 relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Coordination</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">การจัดคิวและการติดต่อประสานงาน</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">วางแผนและจัดตารางการไลฟ์สด (1-3 รอบต่อวัน) รวมถึงจัดคิวงานของนางแบบ/Live Host และทีมงานหลังบ้านให้สอดคล้องกัน</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">เป็นสื่อกลางประสานงานระหว่างแบรนด์ นางแบบ และทีมสนับสนุน ให้ข้อมูลโปรโมชั่นและสต็อกสินค้าตรงกัน</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">ติดตามและแก้ไขปัญหาเฉพาะหน้า กรณีมีการเลื่อนคิวหรือปัญหาฉุกเฉินเกี่ยวกับทีมงาน</li>
+                    </ul>
+                </div>
+
+                <!-- Live Support -->
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Live Support</p>
+                    <h4 class="text-xl font-medium text-brand-black mb-4">การสนับสนุนระหว่างไลฟ์และสรุปผล</h4>
+                    <ul class="space-y-4 text-brand-gray font-light">
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">มอนิเตอร์หน้าจอระหว่างไลฟ์สด เช็คความคมชัดของภาพ ระบบเสียง และการขึ้นป้ายราคา/โปรโมชั่นให้ถูกต้อง</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">สนับสนุนนางแบบในสตูดิโอ เช่น ช่วยส่งชุด ถือของ หรือช่วยเปลี่ยนมุมกล้องตามความเหมาะสม</li>
+                        <li class="relative pl-4 before:content-['-'] before:absolute before:left-0 before:text-brand-light">รวบรวมข้อมูล สรุปยอดขาย และรายงานปัญหาด้านเทคนิคหรือข้อเสนอแนะหลังจบไลฟ์ให้ผู้บริหารทราบ</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio / Behind-The-Scenes Gallery Section -->
+    <section class="bg-white py-20 md:py-32 fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Section Header (08 / The Studio) -->
+            <div class="max-w-2xl mb-12 md:mb-16">
+                <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-4">08 / The Studio</h3>
+                <h2 class="text-3xl md:text-4xl font-serif text-brand-black leading-tight">
+                    Behind <span class="italic text-brand-gold">The Scenes</span>
+                </h2>
+                <div class="w-12 h-[1px] bg-brand-gold mt-6"></div>
+                <p class="text-brand-gray font-light leading-relaxed mt-8">
+                    เบื้องหลังทุกไลฟ์ คือสตูดิโอระดับพรีเมียมที่ออกแบบมาเพื่อการนำเสนออย่างมืออาชีพ พร้อมอุปกรณ์ครบครันและทีมงานที่คอยซัพพอร์ตอย่างใกล้ชิด ในบรรยากาศการทำงานที่อบอุ่น เป็นกันเอง และสนุกในทุก ๆ วัน — ที่นี่คือพื้นที่ของคนรุ่นใหม่ที่รักงานแฟชั่น
+                </p>
+            </div>
+
+            <!-- Uniform Editorial Grid (6 studio images) -->
+            <div id="studio-grid" class="columns-1 md:columns-2 lg:columns-3 gap-6 md:gap-8">
+
+                <!-- 01 On Air -->
+                <figure class="group mb-6 md:mb-8 break-inside-avoid">
+                    <div class="overflow-hidden bg-brand-stone border border-brand-light">
+                        <img src="images/studio-live.webp" alt="หน้าจอไลฟ์สดของ I AM LANNA ระหว่างนำเสนอเสื้อคลุมสไตล์ล้านนาประยุกต์ พร้อมป้ายราคาและโปรโมชั่น" loading="lazy"
+                             class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <figcaption class="mt-4">
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-1">On Air</p>
+                        <p class="text-sm text-brand-gray font-light">ไลฟ์สดบนแพลตฟอร์มจริง พร้อมระบบขายและโปรโมชั่นครบครัน</p>
+                    </figcaption>
+                </figure>
+
+                <!-- 02 Glam Room -->
+                <figure class="group mb-6 md:mb-8 break-inside-avoid">
+                    <div class="overflow-hidden bg-brand-stone border border-brand-light">
+                        <img src="images/studio-glam.webp" alt="โฮสต์ไลฟ์กำลังนำเสนอเสื้อผ้าสไตล์ล้านนาประยุกต์หน้ากล้องในสตูดิโอจริง พร้อมราวเสื้อผ้าและไฟสตูดิโอ" loading="lazy"
+                             class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <figcaption class="mt-4">
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-1">The Host</p>
+                        <p class="text-sm text-brand-gray font-light">โฮสต์นำเสนอเสื้อผ้าหน้ากล้องในสตูดิโอจริง</p>
+                    </figcaption>
+                </figure>
+
+                <!-- 03 The Wardrobe -->
+                <figure class="group mb-6 md:mb-8 break-inside-avoid">
+                    <div class="overflow-hidden bg-brand-stone border border-brand-light">
+                        <img src="images/studio-wardrobe.webp" alt="ราวเสื้อผ้าคอลเลกชันสไตล์ล้านนาประยุกต์ที่จัดเตรียมไว้สำหรับไลฟ์ พร้อมกล้องและไฟสตูดิโอ" loading="lazy"
+                             class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <figcaption class="mt-4">
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-1">The Wardrobe</p>
+                        <p class="text-sm text-brand-gray font-light">คอลเลกชันเสื้อผ้าสไตล์ล้านนาประยุกต์พร้อมนำเสนอในแต่ละรอบ</p>
+                    </figcaption>
+                </figure>
+
+                <!-- 04 The Set -->
+                <figure class="group mb-6 md:mb-8 break-inside-avoid">
+                    <div class="overflow-hidden bg-brand-stone border border-brand-light">
+                        <img src="images/studio-set.webp" alt="โต๊ะคอนโทรลเบื้องหลังการไลฟ์ พร้อมโน้ตบุ๊กแสดงแดชบอร์ดยอดขาย แท็บเล็ตมอนิเตอร์ภาพ และกล้องถ่ายทำ" loading="lazy"
+                             class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <figcaption class="mt-4">
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-1">Control</p>
+                        <p class="text-sm text-brand-gray font-light">เบื้องหลังระบบไลฟ์ มอนิเตอร์ภาพ เสียง และยอดขายแบบเรียลไทม์</p>
+                    </figcaption>
+                </figure>
+
+                <!-- 05 The Host -->
+                <figure class="group mb-6 md:mb-8 break-inside-avoid">
+                    <div class="overflow-hidden bg-brand-stone border border-brand-light">
+                        <img src="images/studio-host.webp" alt="ภายในสตูดิโอถ่ายทำพร้อมซอฟต์บ็อกซ์ ไฟสตูดิโอ กล้อง และนางแบบในชุดสไตล์ล้านนาประยุกต์" loading="lazy"
+                             class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <figcaption class="mt-4">
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-1">Studio Setup</p>
+                        <p class="text-sm text-brand-gray font-light">สตูดิโอพร้อมไฟ กล้อง และฉากระดับมืออาชีพในทุกการถ่ายทำ</p>
+                    </figcaption>
+                </figure>
+
+                <!-- 06 The Detail -->
+                <figure class="group mb-6 md:mb-8 break-inside-avoid">
+                    <div class="overflow-hidden bg-brand-stone border border-brand-light">
+                        <img src="images/studio-fabric.webp" alt="หน้าจอไลฟ์ขายเสื้อผ้าชุดเซ็ตสไตล์ล้านนาประยุกต์ พร้อมป้ายราคาและคอมเมนต์จากผู้ชม" loading="lazy"
+                             class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <figcaption class="mt-4">
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-1">Live Selling</p>
+                        <p class="text-sm text-brand-gray font-light">นำเสนอและปิดการขายแบบเรียลไทม์ พูดคุยกับลูกค้าสดๆ</p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+            <!-- Follow / Brand Profiles (TikTok & Facebook) -->
+            <div class="mt-16 md:mt-20 border-t border-brand-light pt-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="text-center md:text-left">
+                    <p class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-2">Follow The Journey</p>
+                    <p class="text-brand-gray font-light">ติดตามผลงาน คอลเลกชันใหม่ และบรรยากาศเบื้องหลังของแบรนด์ได้ที่</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://www.tiktok.com/@iamlanna88" target="_blank" rel="noopener" class="inline-flex items-center gap-3 border border-brand-light text-brand-black hover:border-brand-gold hover:text-brand-gold transition duration-300 px-6 py-3 text-sm tracking-wider uppercase">
+                        <i class="fa-brands fa-tiktok text-lg"></i> @iamlanna88
+                    </a>
+                    <a href="https://www.facebook.com/iamLanna.Nan/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 border border-brand-light text-brand-black hover:border-brand-gold hover:text-brand-gold transition duration-300 px-6 py-3 text-sm tracking-wider uppercase">
+                        <i class="fa-brands fa-facebook-f text-lg"></i> I AM LANNA
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Location / Map Section (05) -->
+    <section class="bg-brand-stone py-20 md:py-28 fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+                <!-- Left: heading + address -->
+                <div class="lg:col-span-4">
+                    <h3 class="font-serif text-sm text-brand-gray tracking-widest uppercase mb-4">09 / Location</h3>
+                    <h2 class="text-3xl md:text-4xl font-serif text-brand-black leading-tight">
+                        Visit <br />The Studio
+                    </h2>
+                    <div class="w-12 h-[1px] bg-brand-gold mt-6 mb-8"></div>
+                    <p class="text-brand-gray font-light leading-relaxed mb-2">
+                        <span class="text-brand-black font-medium">Premium Studio</span><br />
+                        ถนนเทพรักษ์-วัชรพล (สุขาภิบาล 5) กรุงเทพมหานคร
+                    </p>
+                    <p class="text-brand-gray font-light text-sm mb-8">เดินทางสะดวก ใกล้แหล่งชุมชนและเส้นทางหลัก</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=13.880834,100.624228" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-3 text-brand-black border-b border-brand-gold pb-1 hover:text-brand-gold transition text-sm tracking-wider uppercase">
+                        <i class="fa-solid fa-location-dot text-brand-gold"></i> เปิดใน Google Maps
+                    </a>
+                </div>
+
+                <!-- Right: embedded map -->
+                <div class="lg:col-span-8">
+                    <div class="map-frame overflow-hidden border border-brand-light bg-white">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1185.190310427266!2d100.62422826962145!3d13.880833999157819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDUyJzUxLjAiTiAxMDDCsDM3JzI5LjUiRQ!5e1!3m2!1sth!2sth!4v1780329949504!5m2!1sth!2sth"
+                            class="map-embed w-full h-[340px] md:h-[450px]" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <!-- Print fallback (iframes are not rendered in PDF) -->
+                        <div class="map-print-fallback">
+                            <p class="map-fallback-eyebrow">Premium Studio</p>
+                            <p>ถนนเทพรักษ์-วัชรพล (สุขาภิบาล 5) กรุงเทพมหานคร</p>
+                            <p class="map-fallback-link">Google Maps — พิกัด 13.880834, 100.624228</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-brand-black text-white py-24 text-center px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif mb-6 leading-tight">
+                Join The <br class="md:hidden">I AM LANNA Studio
+            </h2>
+            <p class="text-brand-light font-light mb-12">
+                มาร่วมขับเคลื่อนแฟชั่นล้านนาประยุกต์สู่ระดับพรีเมียม ไม่ว่าคุณจะถนัดงานหน้ากล้องในฐานะ Live Host หรือดูแลเบื้องหลังในฐานะผู้จัดการสตูดิโอ — เรามีที่สำหรับคุณ
+            </p>
+
+            <div class="bg-[#151515] p-8 md:p-10 border border-[#222] max-w-3xl mx-auto text-left mb-12">
+                <h4 class="font-serif text-brand-gold text-sm tracking-widest uppercase mb-8 text-center">Application Checklist</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+                    <!-- Position 01 · Live Host -->
+                    <div>
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-4 pb-3 border-b border-[#2A2A2A]">Position 01 · Live Host</p>
+                        <ul class="space-y-3 text-brand-light font-light text-sm">
+                            <li class="flex items-start gap-3"><span class="text-brand-gold mt-1"><i class="fa-solid fa-camera text-xs"></i></span><span><strong>รูปถ่าย:</strong> หน้าตรงและครึ่งตัว (ไม่ใช้ฟิลเตอร์จัด)</span></li>
+                            <li class="flex items-start gap-3"><span class="text-brand-gold mt-1"><i class="fa-solid fa-video text-xs"></i></span><span><strong>คลิปวิดีโอ:</strong> แนะนำตัวสั้นๆ 1-2 นาที พร้อมลองพรีเซนต์สินค้า</span></li>
+                            <li class="flex items-start gap-3"><span class="text-brand-gold mt-1"><i class="fa-solid fa-id-card text-xs"></i></span><span><strong>ประวัติย่อ:</strong> การศึกษา หรือผลงาน (Portfolio/IG) ถ้ามี</span></li>
+                        </ul>
+                    </div>
+                    <!-- Position 02 · Studio Manager -->
+                    <div>
+                        <p class="font-serif text-brand-gold text-xs tracking-widest uppercase mb-4 pb-3 border-b border-[#2A2A2A]">Position 02 · Studio Manager</p>
+                        <ul class="space-y-3 text-brand-light font-light text-sm">
+                            <li class="flex items-start gap-3"><span class="text-brand-gold mt-1"><i class="fa-solid fa-file-lines text-xs"></i></span><span><strong>Resume / CV:</strong> สรุปประวัติการทำงานและการศึกษา</span></li>
+                            <li class="flex items-start gap-3"><span class="text-brand-gold mt-1"><i class="fa-solid fa-folder-open text-xs"></i></span><span><strong>Portfolio:</strong> หรือรายละเอียดประสบการณ์ที่เกี่ยวข้อง (ถ้ามี)</span></li>
+                            <li class="flex items-start gap-3"><span class="text-brand-gold mt-1"><i class="fa-solid fa-phone text-xs"></i></span><span><strong>เบอร์ติดต่อ:</strong> สำหรับติดต่อกลับ</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-brand-gold/80 text-xs text-center mt-8 italic">* กรุณาระบุตำแหน่งที่ต้องการสมัครให้ชัดเจนในใบสมัครหรืออีเมล</p>
+            </div>
+
+            <p class="text-brand-light font-light text-sm mb-6">
+                ส่งข้อมูลการสมัครได้ที่ <span class="text-brand-gold">LINE</span> หรืออีเมล
+                <a href="mailto:iamlanna.hr@gmail.com" class="text-white underline decoration-brand-gold underline-offset-4 hover:text-brand-gold transition">iamlanna.hr@gmail.com</a>
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://lin.ee/tf0zCRs" target="_blank" class="inline-flex items-center gap-3 bg-white text-brand-black hover:bg-brand-gold hover:text-white transition duration-300 font-medium py-4 px-10 tracking-wider uppercase text-sm">
+                    <i class="fa-brands fa-line text-lg"></i>
+                    Apply via LINE
+                </a>
+                <a href="mailto:iamlanna.hr@gmail.com?subject=สมัครงาน%20I%20AM%20LANNA&body=ชื่อ-นามสกุล%3A%0Aตำแหน่งที่สมัคร%20(Live%20Host%20%2F%20Studio%20Manager)%3A%0Aเบอร์ติดต่อ%20%2F%20IG%3A%0A%0A(Live%20Host%3A%20แนบรูปถ่ายหน้าตรง%2Fครึ่งตัว%20%2B%20คลิปแนะนำตัว%20%7C%20Studio%20Manager%3A%20แนบ%20Resume%2FCV%20%2B%20Portfolio)" class="inline-flex items-center gap-3 border border-white/40 text-white hover:bg-white hover:text-brand-black transition duration-300 font-medium py-4 px-10 tracking-wider uppercase text-sm">
+                    <i class="fa-regular fa-envelope text-lg"></i>
+                    Apply via Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-brand-light">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-brand-black font-serif text-2xl tracking-widest">
+                I AM LANNA
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="https://www.facebook.com/iamLanna.Nan/" target="_blank" rel="noopener" aria-label="Facebook" class="text-brand-gray hover:text-brand-gold transition"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                <a href="https://www.tiktok.com/@iamlanna88" target="_blank" rel="noopener" aria-label="TikTok" class="text-brand-gray hover:text-brand-gold transition"><i class="fa-brands fa-tiktok text-xl"></i></a>
+                <a href="mailto:iamlanna.hr@gmail.com" aria-label="Email" class="text-brand-gray hover:text-brand-gold transition"><i class="fa-regular fa-envelope text-xl"></i></a>
+            </div>
+
+            <div class="text-xs text-brand-gray font-light text-center md:text-right">
+                <p>&copy; 2026 I AM LANNA. All rights reserved.</p>
+                <p class="mt-1">สมัครงาน / Recruitment: <a href="mailto:iamlanna.hr@gmail.com" class="hover:text-brand-gold transition">iamlanna.hr@gmail.com</a></p>
+                <p class="mt-1">Premium Studio, Thepharak-Watcharapol (Sukhaphiban 5), BKK.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
